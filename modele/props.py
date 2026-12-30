@@ -1,6 +1,7 @@
 """Akcesoria. Środek uchwytu jest punktem montażu przedmiotu."""
 from math import sin,cos,pi
 from .model import box,ball,rod,cyl,cone,group
+from .pokoj import bed, cake, heart, room, toyball, wardrobe
 
 G='#ffaa19'
 F='#ffe377'

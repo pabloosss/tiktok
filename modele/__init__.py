@@ -4,13 +4,16 @@ from .model import clear, point, group, box, ball, cyl, cone, rod
 from .actors_r6 import person
 from .creatures import baby, slime, direwolf, guard, goldguard
 from .monster import monster
+from .noc import dog, nightkeeper
+from .sufit import ceiling
 from .render import render
 from . import props
 
 PEOPLE = ("boy", "kuba", "teacher", "pj", "mom", "dad", "grandma", "dentist")
-CHARACTERS = PEOPLE + ("baby", "wolf", "guard", "guardian", "monster", "slime")
+CHARACTERS = PEOPLE + ("baby", "wolf", "guard", "guardian", "monster", "slime", "nightkeeper", "dog", "ceiling")
 PROPS = ("shield", "sword", "wood", "bracelet", "key", "coins", "radio", "watch",
-         "parcel", "bag", "cash", "slipper", "drill", "webcam")
+         "parcel", "bag", "cash", "slipper", "drill", "webcam",
+         "cake", "toyball", "wardrobe", "heart", "bed")
 
 
 def actor(name, t, *, left=None, right=None, **pose):
@@ -33,7 +36,8 @@ def actor(name, t, *, left=None, right=None, **pose):
         pose.setdefault("leap", 0)
         pose.setdefault("snarl", .4)
     functions = dict(wolf=direwolf, guard=guard, guardian=goldguard, baby=baby,
-                     monster=monster, slime=slime)
+                     monster=monster, slime=slime, nightkeeper=nightkeeper, dog=dog,
+                     ceiling=ceiling)
     if name not in functions:
         raise ValueError(f"Nieznana postać {name}. Wybierz {', '.join(CHARACTERS)}")
     return functions[name](t, **pose)
@@ -57,6 +61,20 @@ def demo(name, t):
         return actor(name, t, w=6*t, sw=1)
     if name == "monster":
         return actor(name, t, step=.41*sin(4*t), lift=.4*cos(4*t), roar=.43+.42*sin(3*t))
+    if name == "nightkeeper":
+        return actor(name, t, phase=t * .82)
+    if name == "dog":
+        return actor(name, t, walk=.72*sin(t*9))
+    if name == "ceiling":
+        return actor(name, t, emerge=1, jaw=.62+.34*sin(6*t))
+    if name == "cake":
+        return props.cake(t)
+    if name == "wardrobe":
+        return props.wardrobe(t, opening=.5+.5*sin(2*t), eyes=1)
+    if name == "toyball":
+        return props.toyball(angle=160*t)
+    if name == "heart":
+        return props.heart(t)
     if name in PROPS:
         shape = getattr(props, name)
         return shape(t % 1) if name == "watch" else shape()

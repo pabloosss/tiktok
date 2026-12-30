@@ -7,6 +7,10 @@ import modele as m
 
 # Wysokość środka modelu, odległość kamery, odchylenie w poziomie.
 SIZES = {
+    "nightkeeper": (1.51, 4.55, -12), "dog": (.32, 1.22, -26),
+    "cake": (.99, 2.64, -8), "toyball": (0, .80, -23),
+    "wardrobe": (2.16, 6.56, -4), "heart": (.08, 3.41, -11),
+    "bed": (1.27, 6.7, -23),
     "monster": (3.05, 8.86, -13), "guardian": (1.65, 4.94, -12),
     "wolf": (1.41, 5.88, 42), "guard": (1.28, 3.87, -16),
     "slime": (.79, 2.25, -11), "baby": (.83, 2.54, -12),
@@ -22,6 +26,12 @@ SIZES = {
 
 def thumbnail(name, t, size=384):
     m.clear()
+    if name == "ceiling":
+        # Spod sufitu patrzymy prawie pionowo do góry. Przesunięcie Z ustala górę kadru.
+        m.box((0, .094, 0), (7, .18, 7), "#28466a!")
+        m.demo(name, t)
+        return m.render((0, -4.18, .001), (0, 0, 0), w=size, h=size,
+                        fov=46, night=.2, roll=-16, dof=0)
     y, d, angle = SIZES.get(name, (1.25, 3.52, -13))
     prop = name in m.PROPS
     # Wspólne neutralne tło ułatwia porównanie materiałów i proporcji.
@@ -37,7 +47,7 @@ def thumbnail(name, t, size=384):
 def catalogue(folder):
     folder.mkdir(parents=True, exist_ok=True)
     names = m.CHARACTERS + m.PROPS
-    width, height, cols = 288, 326, 7
+    width, height, cols = 288, 326, 6
     sheet = Image.new("RGB", (width*cols, height*((len(names)+cols-1)//cols)), "#101a2e")
     text = ImageDraw.Draw(sheet)
     font = ImageFont.load_default(size=20)
