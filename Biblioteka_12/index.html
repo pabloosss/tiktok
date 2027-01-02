@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteka 12 • W moim mieście</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101319;--panel:#1a1f28;--text:#f0ede8;--muted:#acb6c4;--gold:#ffce76;--line:#313841}
+body{margin:0 auto;padding:32px clamp(16px,4.8vw,68px) 62px;background:var(--bg);color:var(--text);max-width:1512px;font:16px/1.47 'Segoe UI',system-ui,sans-serif}
+header,section,.nav,.toolbar,dialog[open],.controls,footer{display:flex;align-items:center;gap:12px}
+header,footer,.toolbar{justify-content:space-between}
+header{padding-bottom:20px;border-bottom:1px solid var(--line);font-size:14px}
+header b{font-size:17px;font-weight:690}
+header b:before{content:'12';padding:5px 8px;color:var(--bg);background:var(--gold);margin-right:12px;border-radius:4px}
+a{color:inherit;text-underline-offset:4px}
+header a{color:var(--muted)}
+main{padding-top:27px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(35px,4vw,60px);letter-spacing:-.046em;line-height:1.04;font-weight:750;margin:8px 0 16px}
+h2{font-size:26px;letter-spacing:-.03em;line-height:1.2}
+h3{font-size:15px;font-weight:610;line-height:1.24}
+p,small,footer{color:var(--muted)}
+.kicker{font-size:11px;letter-spacing:2.1px;font-weight:700;color:var(--gold);text-transform:uppercase}
+.toolbar{margin:29px 0 14px;flex-wrap:wrap}
+.nav{gap:6px;flex-wrap:wrap}
+button,.download,input{font:inherit;font-size:14px;padding:8px 12px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+input{cursor:text;background:var(--panel);width:100%;padding:10px 12px}
+label{min-width:215px;width:24%}
+button[aria-pressed=true],.download{background:var(--gold);color:#171618;border-color:var(--gold);font-weight:660;text-decoration:none}
+button:hover,a:hover{color:var(--gold);border-color:#b78848}
+button[aria-pressed=true]:hover,.download:hover{color:black;background:#ffdd91}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px 14px;margin:12px 0 31px}
+.card{position:relative;background:var(--panel);padding:0;text-align:left;overflow:hidden;border-radius:12px;transition:transform .19s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;display:block;aspect-ratio:9/13;object-fit:cover;object-position:50% 47%;background:#263043}
+.card h3{margin:10px 12px 4px}
+.card small{margin:auto 12px 12px;line-height:1.3}
+.tag{position:absolute;top:10px;right:9px;display:inline-block;background:var(--gold);border-radius:4px;color:#312313;font:700 11px/1.4 monospace;letter-spacing:.05em;padding:2px 6px}
+footer{padding-top:22px;border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+dialog{background:var(--panel);border:1px solid var(--line);padding:0;max-width:min(94vw,730px);border-radius:15px;position:fixed;max-height:92dvh;color:inherit}
+dialog[open]{gap:0;align-items:stretch}
+dialog::backdrop{background:#010309cd;backdrop-filter:blur(5px)}
+dialog img{width:41%;object-fit:contain;display:block;background:var(--bg);aspect-ratio:9/16}
+.info{flex:1;min-width:0;padding:52px 25px 24px;display:flex;flex-direction:column;justify-content:center;gap:13px}
+#close{position:absolute;right:9px;top:9px;background:#111720dc;font-size:21px;padding:3px 11px}
+code{font:13px/1.58 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;display:block;padding:13px;background:var(--bg);border-radius:6px;color:#f5daae}
+.controls{flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+#none{padding:42px 0}
+#noimg{padding:12px;border:1px solid #957334;border-radius:8px;color:var(--gold)}
+@media(max-width:690px){body{padding-top:20px}label{width:100%}.toolbar{flex-direction:column-reverse;align-items:stretch}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.nav button{font-size:13px;padding:6px 9px}dialog[open]{display:block;width:94vw}dialog img{width:100%;height:34dvh}.info{padding:16px;gap:8px}.info p{font-size:14px}header b{font-size:15px}h3{font-size:14px}header a{font-size:12px}}
+</style>
+<header><b>W moim mieście</b><a href="README.txt">Instrukcja ↗</a></header>
+<main>
+<div class="kicker">Biblioteka modeli i scen</div>
+<h1>Ekstremalny poziom trudności</h1>
+<p>50 podglądów i 7 modeli GLB. Wybierz miniaturę, aby otworzyć cały kadr i skopiować kod.</p>
+<div class="toolbar"><nav class="nav" id="nav" aria-label="Kategorie"></nav>
+<label><input type="search" id="q" placeholder="Szukaj nazwy lub funkcji" aria-label="Szukaj nazwy lub funkcji"></label></div>
+<p id="noimg" hidden>Rozpakuj ZIP razem z folderem podglad. W wersji źródłowej najpierw wygeneruj miniatury i modele zgodnie z instrukcją.</p>
+<small id="count" aria-live="polite"></small><div id="grid"></div>
+<p id="none" hidden>Nie znaleziono pasujących elementów. Wybierz „Wszystko” lub wpisz krótszą nazwę.</p>
+</main>
+<footer><span>Ujęcia pionowe 9∶16 · podglądy 216 × 384</span><span>GLB 2.0 · pojedyncze pozy bez szkieletu</span></footer>
+<dialog id="modal" aria-labelledby="name">
+<button id="close" aria-label="Zamknij">×</button>
+<img id="photo" alt="">
+<div class="info"><span class="kicker" id="cat"></span><h2 id="name"></h2>
+<p id="source"></p><small>Kadr PNG • Python</small><code id="snippet"></code>
+<div class="controls"><button id="copy">Kopiuj kod</button><a id="download" class="download" download>Pobierz GLB</a></div>
+<small id="hint"></small>
+<div class="controls"><button id="prev" aria-label="Poprzedni">←</button><button id="next" aria-label="Następny">→</button><small id="position"></small></div></div>
+</dialog>
+<script>
+const data=[["kacper","Kacper • smok","Ludzie","stage","Stage.cast",0.5,"Kacper"],["pizama","Kacper • piżama","Ludzie","stage","Stage.cast",0.5,""],["bartek","Bartek","Ludzie","stage","Stage.cast",0.5,""],["oliwia","Oliwia","Ludzie","stage","Stage.cast",0.5,""],["stefan","Stefan • Pożeracz","Stworzenia","stefan","stefan",0.5,"Stefan_Pozeracz"],["towarzysz","Stefan • towarzysz","Stworzenia","stefan","stefan",0.5,"Stefan_Towarzysz"],["ryk","Stefan • ryk","Stworzenia","stefan","stefan",0.51,""],["zamach","Stefan • atak","Stworzenia","stefan","stefan",0.61,""],["mistrz","Mistrz świata","Ludzie","bohater","champ",0.5,"Mistrz"],["rycerz","Bartek • zbroja","Ludzie","miasto","_armor",0.5,""],["wojowniczka","Oliwia • zbroja","Ludzie","miasto","_armor",0.5,""],["cyklop","Cyklop","Stworzenia","atak","cyklop",0.32,"Cyklop"],["glutek","Glutek","Stworzenia","miasto","slime",0.27,"Glutek"],["krolik","Królik","Stworzenia","miasto","bunny",0.02,"Krolik"],["piesc","Pięść Cyklopa","Rekwizyty","atak","piesc",0.5,""],["szpony","Szpony Stefana","Rekwizyty","stefan","_claw",0.5,""],["obroza","Obroża z medalionem","Rekwizyty","stefan","_collar",0.5,""],["skrzynia","Skrzynia ze skarbem","Rekwizyty","stefan","_chest",0.5,""],["smok","Haft smoka","Rekwizyty","dragon","dragon",0.5,""],["drewniany","Miecz treningowy","Rekwizyty","common","wood",0.5,""],["miecz","Miecz rycerza","Rekwizyty","common","sword",0.5,""],["tarcza","Tarcza","Rekwizyty","common","shield",0.5,""],["pizza","Pizza","Rekwizyty","atak","pie",0.5,""],["karton","Pudełko z pizzą","Rekwizyty","atak","carton",0.5,""],["zakupy","Torba z zakupami","Rekwizyty","atak","folie",0.23,""],["auto","Samochód","Rekwizyty","rules","car",0.5,""],["dach","Odrywany dach","Rekwizyty","miasto","_clinic_roof",0.5,""],["taras","Dach akademii","Lokacje","miasto","_roof",0.5,""],["pustkowie","Pustkowie","Lokacje","stefan","_waste",0.5,""],["wieza","Wieżowiec","Lokacje","atak","build_tower",0.5,""],["ulica","Śródmieście","Lokacje","atak","street",0.5,""],["gruz","Zniszczona ulica","Lokacje","atak","street",0.5,""],["portal","Czerwony portal","Lokacje","atak","disk",0.5,""],["urzad","Urząd • fasada","Lokacje","miasto","_building",0.5,""],["recepcja","Urząd • recepcja","Lokacje","miasto","_reception",0.5,""],["stanowisko","Komputer i klawiatura","Lokacje","miasto","_frontdesk",0.5,""],["poczekalnia","Poczekalnia","Lokacje","miasto","_reception",0.5,""],["odlamki","Wybuch gruzu","W ruchu","atak","rubble",0.39,""],["fala","Fala uderzeniowa","W ruchu","stefan","_shock",0.44,""],["urzedniczka","Urzędniczka","Ludzie","miasto","civil",0.32,""],["teleport","Teleportacja","W ruchu","miasto","civil",0.59,""],["sklep","Sklep z pizzą","Lokacje","atak","attack",0.06,""],["alarm","Syrena alarmowa","W ruchu","atak","attack",0.48,""],["straz","Oddział straży","W ruchu","atak","attack",0.42,""],["cios","Uderzenie","W ruchu","atak","attack",0.33,""],["pekniecie","Pękający kontynent","W ruchu","stefan","demon",0.77,""],["iskry","Deszcz iskier","W ruchu","stefan","demon",0.61,""],["aport","Stefan z drzewem","W ruchu","stefan","demon",0.32,""],["lapy","Cztery łapy","W ruchu","stefan","demon",0.86,""],["podnoszenie","Unoszenie dachu","W ruchu","miasto","civil",0.831,""]];
+const el=id=>document.getElementById(id);
+let category='Wszystko', shown=[], i=0;
+const norm=s=>s.toLowerCase().replaceAll('ł','l').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+for(const cat of ['Wszystko','Ludzie','Stworzenia','Rekwizyty','Lokacje','W ruchu','GLB']){
+ const b=document.createElement('button');b.textContent=cat;
+ b.onclick=()=>{category=cat;render()};el('nav').append(b);
+}
+function render(){
+ for(const b of el('nav').children)b.setAttribute('aria-pressed',String(b.textContent===category));
+ shown=data.filter(r=>(category==='Wszystko'||category===r[2]||(category==='GLB'&&r[6])) && norm(r.join(' ')).includes(norm(el('q').value.trim())));
+ el('count').textContent='Widoczne  '+shown.length+' / '+data.length;
+ el('none').hidden=shown.length>0;
+ el('grid').replaceChildren();
+ shown.forEach(([key,title,cat,m,f,u,file],n)=>{
+  const b=document.createElement('button');b.className='card';b.onclick=()=>openCard(n);
+  b.innerHTML='<img alt="" src="podglad/'+key+'.jpg">'+(file?'<span class="tag">GLB</span>':'')+'<h3>'+title+'</h3><small>'+cat+'</small>';
+  b.querySelector('img').onerror=()=>{el('noimg').hidden=false};
+  el('grid').append(b);
+ });
+}
+function openCard(n){
+ i=(n+shown.length)%shown.length;
+ const [key,title,cat,m,f,u,file]=shown[i];
+ el('cat').textContent=cat;el('name').textContent=title;
+ el('photo').src='podglad/'+key+'.jpg';el('photo').alt=title;
+ el('position').textContent=(i+1)+' / '+shown.length;
+ el('source').textContent=m+'.py  ·  '+f+'()';
+ el('snippet').textContent="from katalog import kadr\nkadr('"+key+"', u="+u+", t=0.65, width=720).save('"+key+".png')";
+ el('download').hidden=!file;el('download').href=file?'modele/'+file+'.glb':'#';
+ el('hint').textContent=file?'GLB zawiera statyczny model. Pozę i ruch zmienisz w kodzie.':'Parametr u ustawia fazę, t oznacza czas w sekundach.';
+ el('copy').textContent='Kopiuj kod';
+ if(!el('modal').open)el('modal').showModal();
+}
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('snippet').textContent);el('copy').textContent='Skopiowano'}
+ catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(el('snippet'));sel.removeAllRanges();sel.addRange(r);el('copy').textContent='Użyj Ctrl+C'}
+};
+el('prev').onclick=()=>openCard(i-1);el('next').onclick=()=>openCard(i+1);
+el('close').onclick=()=>el('modal').close();
+el('modal').onkeydown=ev=>{if(ev.key==='ArrowRight')openCard(i+1);if(ev.key==='ArrowLeft')openCard(i-1)};
+el('q').oninput=render;render();
+</script>
+</html>
